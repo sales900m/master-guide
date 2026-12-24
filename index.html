@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الدليل الشامل للمشاريع — كل الشغل في صفحة واحدة</title>
+<meta name="description" content="صفحة متابعة واحدة لكل المشاريع: الحالة، الروابط الحية، وما ينتظر الحكم، محدّثة بتاريخها.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://sales900m.github.io/master-guide/">
+<meta property="og:title" content="الدليل الشامل للمشاريع">
+<meta property="og:description" content="كل الشغل الجاري والمُسلَّم في صفحة واحدة: الحالة والرابط الحي والخطوة التالية.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sales900m.github.io/master-guide/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"الدليل الشامل للمشاريع","url":"https://sales900m.github.io/master-guide/","inLanguage":"ar"}</script>
+<style>
+:root{--ink:#14202e;--mut:#5b6b7c;--bg:#f4f1ea;--card:#fffdf8;--line:#e3dccb;--teal:#0e7c74;--amber:#b7791f;--rose:#b3402e;--navy:#16324f}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+header{background:linear-gradient(135deg,var(--navy),#0e7c74);color:#fff;padding:44px 20px 34px}
+.wrap{max-width:1120px;margin:auto;padding:0 18px}
+h1{margin:0 0 8px;font-size:clamp(28px,4.5vw,44px);line-height:1.3}
+.sub{opacity:.92;max-width:760px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:10px 18px;min-width:150px}
+.stat b{font-size:26px;display:block;line-height:1.2}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 6px}
+input[type=search]{flex:1;min-width:220px;padding:12px 16px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;background:#fff}
+button.f{padding:10px 18px;border-radius:999px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-size:15px}
+button.f.on{background:var(--navy);color:#fff}
+h2{margin:34px 0 6px;font-size:24px}h2 small{color:var(--mut);font-size:14px;font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 2px 10px rgba(20,32,46,.05)}
+.card h3{margin:0 0 4px;font-size:19px;line-height:1.5}
+.tag{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:999px;margin-bottom:10px;font-weight:700}
+.run{background:#e2f2f0;color:var(--teal)}.wait{background:#fdf0d8;color:var(--amber)}.done{background:#e6eef7;color:var(--navy)}
+.card p{margin:6px 0;color:#33475c;font-size:15px}
+.bar{height:10px;background:#e9e2d2;border-radius:99px;overflow:hidden;margin:12px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#35b3a7)}
+.barlab{font-size:13px;color:var(--mut)}
+a.open{display:inline-block;margin-top:12px;background:var(--navy);color:#fff;text-decoration:none;padding:9px 20px;border-radius:10px;font-size:15px}
+a.open:hover{background:var(--teal)}
+.next{border-top:1px dashed var(--line);margin-top:14px;padding-top:10px;font-size:14.5px}
+.next b{color:var(--rose)}
+footer{color:var(--mut);font-size:13.5px;padding:36px 0 44px}
+.hide{display:none}.sr{position:absolute;left:-9999px}.loc{font-size:13px;color:var(--mut)}#nores{display:none;text-align:center;color:var(--mut);padding:30px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.stat{min-width:calc(50% - 6px)}}
+</style>
+</head>
+<body>
+<div id="gate" style="position:fixed;inset:0;background:#16324f;color:#fff;display:flex;align-items:center;justify-content:center;z-index:99">
+<div style="text-align:center;padding:24px;max-width:360px;width:100%">
+<h2 style="color:#fff;margin:0 0 10px">الدليل الشامل للمشاريع</h2>
+<p style="opacity:.9">صفحة متابعة خاصة — أدخل كلمة مرور روابط المتابعة.</p>
+<input id="pw" type="password" aria-label="كلمة المرور" style="width:100%;padding:12px;border-radius:10px;border:0;font-size:16px;text-align:center">
+<button id="go" style="margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;background:#0e7c74;color:#fff;font-size:16px;cursor:pointer">فتح الدليل</button>
+<p id="err" style="color:#ffb4a2;min-height:24px"></p></div></div>
+<script>
+const H='a72bacd5147d0423b0c55846bd672d409b4c4d3bcbf50fdde1d200525b36303f';
+async function tryOpen(){const v=document.getElementById('pw').value;const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+if(h===H){document.getElementById('gate').remove()}else{document.getElementById('err').textContent='كلمة المرور غير صحيحة'}}
+document.getElementById('go').onclick=tryOpen;
+document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')tryOpen()});
+</script>
+
+<header><div class="wrap">
+<h1>الدليل الشامل للمشاريع</h1>
+<p class="sub">كل الشغل الجاري والمُسلَّم في صفحة واحدة: الحالة الحقيقية، الرابط الحي، والخطوة التالية — بلا تجميل. آخر تحديث: ظهر الخميس 24 ديسمبر 2026.</p>
+<div class="stats">
+<div class="stat"><b>100 / 180</b>فيديو مُسلَّم كمعاينة مؤقتة من التكليفات الثلاثة</div>
+<div class="stat"><b>3 دفعات</b>في الإنتاج الآن: دفعتان رابعتان ودفعة خامسة</div>
+<div class="stat"><b>8 روابط</b>حية للمشاريع المنشورة</div>
+<div class="stat"><b>9 بطاقات</b>تنتظر حكمك أو بياناتك، إضافة إلى موافقات الفيديو</div>
+</div></div></header>
+
+<div class="wrap">
+<div class="tools">
+<label class="sr" for="q">بحث في المشاريع</label><input type="search" id="q" aria-label="بحث في المشاريع" placeholder="ابحث باسم مشروع… (سيرفا، فيديو، هبوط)">
+<button class="f on" data-f="all" aria-pressed="true">الكل</button>
+<button class="f" data-f="run" aria-pressed="false">قيد الإنتاج</button>
+<button class="f" data-f="wait" aria-pressed="false">ينتظر حكمك</button>
+<button class="f" data-f="done" aria-pressed="false">منشور / مُسلَّم</button>
+</div>
+
+<h2>تكليفات الستين فيديو <small>— معاينات مؤقتة بفويس بديل وقيود معلنة، مرفوضة كنهائية حتى تتوفر أدوات الإنتاج النهائية</small></h2>
+<div class="grid">
+<article class="card" data-k="run" data-t="العلم بالملعقة فيديو ستين">
+<span class="tag run">قيد الإنتاج — الدفعة الرابعة</span>
+<h3>60 فيديو بمنهجية «العلم بالملعقة»</h3>
+<p>الدفعات 1–3 (1–30) مُسلَّمة في الشات بعد مراجعة ثلاثية، 10/10 مقبولة كمؤقتة في كل دفعة. الدفعة الرابعة (31–40) بدأت فور تسليم الثالثة.</p>
+<div class="bar"><i style="width:50%"></i></div><div class="barlab">30 من 60 مُسلَّمة كمؤقتة</div>
+<div class="next"><b>ينتظرك:</b> موافقة رفع روابط خارجية للدفعات 1–3، وحكمك على النطق السعودي، وحزم نشر SEO تُجهَّز قبل أي نشر.</div>
+</article>
+<article class="card" data-k="run" data-t="s-500 فيديو ستين عسكري">
+<span class="tag run">قيد الإنتاج — الدفعة الرابعة</span>
+<h3>60 فيديو بمنهجية شورت S-500</h3>
+<p>الدفعات 1–3 (1–30) مُسلَّمة كمؤقتة بعد مراجعة ثلاثية، والدفعة الرابعة (31–40) بدأت. لا حزم نشر SEO بعد — عناوين مقترحة فقط.</p>
+<div class="bar"><i style="width:50%"></i></div><div class="barlab">30 من 60 مُسلَّمة كمؤقتة</div>
+<div class="next"><b>ينتظرك:</b> موافقة رفع الروابط الخارجية، وحكم النطق.</div>
+</article>
+<article class="card" data-k="run" data-t="github شركة فيديو ستين">
+<span class="tag run">قيد الإنتاج — الدفعة الخامسة</span>
+<h3>60 فيديو بمنهجية «شركة كاملة من GitHub»</h3>
+<p>الدفعات 1–4 (1–40) مُسلَّمة كمؤقتة بعد مراجعة ثلاثية، والدفعة الخامسة (41–50) بدأت فور تسليم الرابعة ظهر اليوم.</p>
+<div class="bar"><i style="width:67%"></i></div><div class="barlab">40 من 60 مُسلَّمة كمؤقتة</div>
+<div class="next"><b>ينتظرك:</b> موافقة رفع الروابط الخارجية، وحكم النطق.</div>
+</article>
+</div>
+
+<h2>مواقع منشورة تنتظر حكمك البصري</h2>
+<div class="grid">
+<article class="card" data-k="wait" data-t="سيرفا cv سيرة ذاتية">
+<span class="tag wait">ينتظر حكمك على v2</span>
+<h3>سيرفا — إعادة هوية وتصميم cv-sa.com</h3>
+<p>v2 حية بعد رفضك البصري لـv1: هيرو مصمم، 6 نماذج سير قطاعية، بطاقات باقات، وسلة تُجمَّع وتُرسل عبر واتساب. مراجعة ثلاثية ناجحة (UI/UX ‏8.55، SEO ‏8.6) — وحكمك أنت هو الفاصل.</p>
+<img alt="هوية بصرية: سيرفا" style="width:100%;border-radius:12px;margin-bottom:12px" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27640%27%20height%3D%27220%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%2316324f%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%230e7c74%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27640%27%20height%3D%27220%27%20fill%3D%27url%28%23g%29%27/%3E%3Ccircle%20cx%3D%27540%27%20cy%3D%2740%27%20r%3D%2790%27%20fill%3D%27rgba%28255%2C255%2C255%2C.14%29%27/%3E%3Ccircle%20cx%3D%2780%27%20cy%3D%27200%27%20r%3D%2770%27%20fill%3D%27rgba%28255%2C255%2C255%2C.10%29%27/%3E%3Ctext%20x%3D%27320%27%20y%3D%27128%27%20font-family%3D%27Tahoma%27%20font-size%3D%2754%27%20font-weight%3D%27bold%27%20fill%3D%27%23fff%27%20text-anchor%3D%27middle%27%3E%D8%B3%D9%8A%D8%B1%D9%81%D8%A7%3C/text%3E%3C/svg%3E">
+<a class="open" href="https://sales900m.github.io/sirfa-cv/">افتح الموقع الحي</a>
+<div class="loc">الموقع: ريبو sales900m/sirfa-cv على GitHub Pages</div>
+<div class="next"><b>ينتظرك:</b> الحكم البصري، وتوحيد رقم الواتساب، وسياسات الدفع/التسليم/التعديلات للأسئلة الشائعة.</div>
+</article>
+<article class="card" data-k="wait" data-t="صفحات هبوط منتجات خدمات بيع">
+<span class="tag wait">ينتظر حكمك + ملفات المنتجات</span>
+<h3>صفحات الهبوط — 10 منتجات و8 خدمات</h3>
+<p>34 صفحة عربي/إنجليزي منشورة، فحص سطح المكتب الحي ناجح (بحث وفلاتر وكود YES999 وحقول PayPal)، وعرض الموبايل لم يُتحقق منه بعد.</p>
+<img alt="هوية بصرية: هبوط" style="width:100%;border-radius:12px;margin-bottom:12px" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27640%27%20height%3D%27220%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%237a3b12%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23b7791f%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27640%27%20height%3D%27220%27%20fill%3D%27url%28%23g%29%27/%3E%3Ccircle%20cx%3D%27540%27%20cy%3D%2740%27%20r%3D%2790%27%20fill%3D%27rgba%28255%2C255%2C255%2C.14%29%27/%3E%3Ccircle%20cx%3D%2780%27%20cy%3D%27200%27%20r%3D%2770%27%20fill%3D%27rgba%28255%2C255%2C255%2C.10%29%27/%3E%3Ctext%20x%3D%27320%27%20y%3D%27128%27%20font-family%3D%27Tahoma%27%20font-size%3D%2754%27%20font-weight%3D%27bold%27%20fill%3D%27%23fff%27%20text-anchor%3D%27middle%27%3E%D9%87%D8%A8%D9%88%D8%B7%3C/text%3E%3C/svg%3E">
+<a class="open" href="https://sales900m.github.io/pro-landing-pages/">افتح صفحات الهبوط</a>
+<div class="loc">الموقع: ريبو sales900m/pro-landing-pages على GitHub Pages</div>
+<div class="next"><b>قبل تفعيل البيع:</b> إنتاج ملفات المنتجات بالحد الأدنى الموعود، وتأكيد تراخيص التنفيذ.</div>
+</article>
+<article class="card" data-k="wait" data-t="أحمد عاشور تطبيقات بورتفوليو">
+<span class="tag wait">ينتظر حكمك + صورة وبريد حقيقيان</span>
+<h3>بورتفوليو أحمد عاشور — التطبيقات</h3>
+<p>هويات كاملة مخصصة ولقطات داخلية معاد بناؤها، مقبولة في الفحص الحي، وبلا ذكر عدد مشاريع كما طلبت.</p>
+<img alt="هوية بصرية: تطبيقات" style="width:100%;border-radius:12px;margin-bottom:12px" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27640%27%20height%3D%27220%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%231d3a6e%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2335b3a7%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27640%27%20height%3D%27220%27%20fill%3D%27url%28%23g%29%27/%3E%3Ccircle%20cx%3D%27540%27%20cy%3D%2740%27%20r%3D%2790%27%20fill%3D%27rgba%28255%2C255%2C255%2C.14%29%27/%3E%3Ccircle%20cx%3D%2780%27%20cy%3D%27200%27%20r%3D%2770%27%20fill%3D%27rgba%28255%2C255%2C255%2C.10%29%27/%3E%3Ctext%20x%3D%27320%27%20y%3D%27128%27%20font-family%3D%27Tahoma%27%20font-size%3D%2754%27%20font-weight%3D%27bold%27%20fill%3D%27%23fff%27%20text-anchor%3D%27middle%27%3E%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%3C/text%3E%3C/svg%3E">
+<a class="open" href="https://sales900m.github.io/ahmed-ashour-portfolio/">افتح البورتفوليو</a>
+<div class="loc">الموقع: ريبو sales900m/ahmed-ashour-portfolio على GitHub Pages</div>
+</article>
+<article class="card" data-k="wait" data-t="أحمد عاشور seo سيو بورتفوليو">
+<span class="tag wait">ينتظر حكمك + صورة وبريد حقيقيان</span>
+<h3>بورتفوليو أحمد عاشور — SEO</h3>
+<p>12 دراسة حالة بلغة تصميم داخلية متمايزة لكل موقع، أسماء قطاعية عامة بلا أسماء عملاء أو روابط، واجتاز الفحص البصري الأخير.</p>
+<img alt="هوية بصرية: SEO" style="width:100%;border-radius:12px;margin-bottom:12px" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27640%27%20height%3D%27220%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%230b4f8a%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%232f9e6e%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27640%27%20height%3D%27220%27%20fill%3D%27url%28%23g%29%27/%3E%3Ccircle%20cx%3D%27540%27%20cy%3D%2740%27%20r%3D%2790%27%20fill%3D%27rgba%28255%2C255%2C255%2C.14%29%27/%3E%3Ccircle%20cx%3D%2780%27%20cy%3D%27200%27%20r%3D%2770%27%20fill%3D%27rgba%28255%2C255%2C255%2C.10%29%27/%3E%3Ctext%20x%3D%27320%27%20y%3D%27128%27%20font-family%3D%27Tahoma%27%20font-size%3D%2754%27%20font-weight%3D%27bold%27%20fill%3D%27%23fff%27%20text-anchor%3D%27middle%27%3ESEO%3C/text%3E%3C/svg%3E">
+<a class="open" href="https://sales900m.github.io/ahmed-ashour-seo-portfolio/">افتح بورتفوليو SEO</a>
+<div class="loc">الموقع: ريبو sales900m/ahmed-ashour-seo-portfolio على GitHub Pages</div>
+</article>
+<article class="card" data-k="wait" data-t="أحمد عاشور saas مواقع بورتفوليو">
+<span class="tag wait">ينتظر حكمك + صورة وبريد حقيقيان</span>
+<h3>بورتفوليو أحمد عاشور — مواقع وSaaS</h3>
+<p>12 منتجًا حيًا تفاعليًا بلوحات هوية مقبولة من المراقب البصري الصارم.</p>
+<img alt="هوية بصرية: SaaS" style="width:100%;border-radius:12px;margin-bottom:12px" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27640%27%20height%3D%27220%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%233a2a6e%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%237a5fd0%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27640%27%20height%3D%27220%27%20fill%3D%27url%28%23g%29%27/%3E%3Ccircle%20cx%3D%27540%27%20cy%3D%2740%27%20r%3D%2790%27%20fill%3D%27rgba%28255%2C255%2C255%2C.14%29%27/%3E%3Ccircle%20cx%3D%2780%27%20cy%3D%27200%27%20r%3D%2770%27%20fill%3D%27rgba%28255%2C255%2C255%2C.10%29%27/%3E%3Ctext%20x%3D%27320%27%20y%3D%27128%27%20font-family%3D%27Tahoma%27%20font-size%3D%2754%27%20font-weight%3D%27bold%27%20fill%3D%27%23fff%27%20text-anchor%3D%27middle%27%3ESaaS%3C/text%3E%3C/svg%3E">
+<a class="open" href="https://sales900m.github.io/ahmed-ashour-saas-portfolio/">افتح بورتفوليو SaaS</a>
+<div class="loc">الموقع: ريبو sales900m/ahmed-ashour-saas-portfolio على GitHub Pages</div>
+</article>
+<article class="card" data-k="wait" data-t="free tools أدوات مجانية قناة">
+<span class="tag wait">ينتظر حكمك على المستوى</span>
+<h3>Free Tools — أدوات مفيدة مجانية</h3>
+<p>20 أداة حية بعد إعادة التصميم الكاملة وفحص سطح المكتب؛ الموبايل وروابط الأفلييت (مؤقتة حتى الانضمام للبرامج) لم يُحسما بعد، ولا يُسمّى الموقع جاهزًا للإطلاق قبل حكمك.</p>
+<img alt="هوية بصرية: أدوات" style="width:100%;border-radius:12px;margin-bottom:12px" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27640%27%20height%3D%27220%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%230e5c74%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23e08a3c%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27640%27%20height%3D%27220%27%20fill%3D%27url%28%23g%29%27/%3E%3Ccircle%20cx%3D%27540%27%20cy%3D%2740%27%20r%3D%2790%27%20fill%3D%27rgba%28255%2C255%2C255%2C.14%29%27/%3E%3Ccircle%20cx%3D%2780%27%20cy%3D%27200%27%20r%3D%2770%27%20fill%3D%27rgba%28255%2C255%2C255%2C.10%29%27/%3E%3Ctext%20x%3D%27320%27%20y%3D%27128%27%20font-family%3D%27Tahoma%27%20font-size%3D%2754%27%20font-weight%3D%27bold%27%20fill%3D%27%23fff%27%20text-anchor%3D%27middle%27%3E%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%3C/text%3E%3C/svg%3E">
+<a class="open" href="https://sales900m.github.io/free-tools/">افتح موقع الأدوات</a>
+<div class="loc">الموقع: ريبو sales900m/free-tools على GitHub Pages</div>
+<div class="next"><b>لو المستوى تمام:</b> نبدأ فيديوهات أول 5 أدوات.</div>
+</article>
+</div>
+
+<h2>منشور ومُسلَّم</h2>
+<div class="grid">
+<article class="card" data-k="done" data-t="دستور العمل constitution">
+<span class="tag done">منشور — محمي بكلمة مرورك</span>
+<h3>دستور العمل — 17 بندًا</h3>
+<p>المرجع الأعلى والفلتر الصارم على كل الشغل، والمرور الساعي على الوكلاء (بند 7) مفعَّل ويرصد أي خمول فوق ساعة ويعيد تشغيله ويبلغك بالسبب.</p>
+<img alt="هوية بصرية: الدستور" style="width:100%;border-radius:12px;margin-bottom:12px" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27640%27%20height%3D%27220%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%2314202e%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23b7791f%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27640%27%20height%3D%27220%27%20fill%3D%27url%28%23g%29%27/%3E%3Ccircle%20cx%3D%27540%27%20cy%3D%2740%27%20r%3D%2790%27%20fill%3D%27rgba%28255%2C255%2C255%2C.14%29%27/%3E%3Ccircle%20cx%3D%2780%27%20cy%3D%27200%27%20r%3D%2770%27%20fill%3D%27rgba%28255%2C255%2C255%2C.10%29%27/%3E%3Ctext%20x%3D%27320%27%20y%3D%27128%27%20font-family%3D%27Tahoma%27%20font-size%3D%2754%27%20font-weight%3D%27bold%27%20fill%3D%27%23fff%27%20text-anchor%3D%27middle%27%3E%D8%A7%D9%84%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%3C/text%3E%3C/svg%3E">
+<a class="open" href="https://sales900m.github.io/work-constitution/">افتح صفحة الدستور</a>
+<div class="loc">الموقع: ريبو sales900m/work-constitution على GitHub Pages</div>
+</article>
+<article class="card" data-k="done" data-t="مستقل خمسات تقرير سوق ريلز">
+<span class="tag done">منشور</span>
+<h3>تقرير سوق مستقل وخمسات</h3>
+<p>أفضل كلمة بحث مختبرة «مونتاج ريلز»، وأفضل خدمة مرشحة: حزمة محتوى ريلز شهرية للمتاجر والعيادات.</p>
+<img alt="هوية بصرية: السوق" style="width:100%;border-radius:12px;margin-bottom:12px" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27640%27%20height%3D%27220%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%235c2e12%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%230e7c74%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27640%27%20height%3D%27220%27%20fill%3D%27url%28%23g%29%27/%3E%3Ccircle%20cx%3D%27540%27%20cy%3D%2740%27%20r%3D%2790%27%20fill%3D%27rgba%28255%2C255%2C255%2C.14%29%27/%3E%3Ccircle%20cx%3D%2780%27%20cy%3D%27200%27%20r%3D%2770%27%20fill%3D%27rgba%28255%2C255%2C255%2C.10%29%27/%3E%3Ctext%20x%3D%27320%27%20y%3D%27128%27%20font-family%3D%27Tahoma%27%20font-size%3D%2754%27%20font-weight%3D%27bold%27%20fill%3D%27%23fff%27%20text-anchor%3D%27middle%27%3E%D8%A7%D9%84%D8%B3%D9%88%D9%82%3C/text%3E%3C/svg%3E">
+<a class="open" href="https://sales900m.github.io/mostaql-khamsat-market-report/">افتح التقرير</a>
+<div class="loc">الموقع: ريبو sales900m/mostaql-khamsat-market-report على GitHub Pages</div>
+</article>
+<article class="card" data-k="wait" data-t="عرض سعر سيو تقني قطع غيار عميل">
+<span class="tag wait">جاهز — لم يُرسل للعميل</span>
+<h3>عرض سعر Technical SEO لمتجر قطع الغيار</h3>
+<p>PDF عربي 5 صفحات، إجمالي 38,000 ريال على مرحلتين، صالح حتى 6 يناير 2027، واجتاز مراجعة ثلاثية.</p>
+<div class="next"><b>ينقصه قبل الإرسال:</b> اسم المتجر/الشركة ورابطه واسم مقدّم العرض وبيانات التواصل — 4 بيانات في الصفحة الأولى.</div>
+</article>
+<article class="card" data-k="wait" data-t="أخطبوط شورت فيديو">
+<span class="tag wait">ينتظر حكمك على النطق العراقي</span>
+<h3>شورت الأخطبوط v3</h3>
+<p>101 ثانية بمنهجية شورت الفيل، مقبول بقيود معلنة، ووصلتك نسخته. لا يُعامل كمعتمد نهائيًا ولا يُنشر قبل حكمك بعد السماع.</p>
+</article>
+<article class="card" data-k="wait" data-t="سيارة راقصة برومبت فيديو">
+<span class="tag wait">ينتظر تجربتك</span>
+<h3>برومبت فيديو ترقيص السيارة V2</h3>
+<p>حركة مصححة: هبوط وصعود الجسم كله معًا كل 0.75 ثانية على 80 BPM، بلا تأرجح جانبي.</p>
+<div class="next"><b>الخطوة التالية:</b> جرّبه وأرسل الفيديو الناتج واسم الأداة لضبط الرقصة بالضبط.</div>
+</article>
+</div>
+
+<h2>خريطة الارتباط</h2>
+<div class="card"><svg viewBox="0 0 1000 300" width="100%" role="img" aria-label="خريطة ارتباط المشاريع بالدستور والمرور الساعي" style="max-width:100%">
+<g font-family="Tahoma" font-size="17" fill="#14202e" text-anchor="middle">
+<rect x="400" y="120" width="200" height="56" rx="14" fill="#16324f"/><text x="500" y="155" fill="#fff">دستور العمل</text>
+<rect x="60" y="20" width="210" height="50" rx="12" fill="#e2f2f0"/><text x="165" y="52">تكليفات الستين ×3</text>
+<rect x="60" y="230" width="210" height="50" rx="12" fill="#fdf0d8"/><text x="165" y="262">مواقع تنتظر الحكم</text>
+<rect x="730" y="20" width="210" height="50" rx="12" fill="#e6eef7"/><text x="835" y="52">منشور ومُسلَّم</text>
+<rect x="730" y="230" width="210" height="50" rx="12" fill="#f3e8e2"/><text x="835" y="262">المرور الساعي</text>
+<g stroke="#0e7c74" stroke-width="2.5"><line x1="270" y1="45" x2="400" y2="135"/><line x1="270" y1="255" x2="400" y2="165"/><line x1="600" y1="135" x2="730" y2="45"/><line x1="600" y1="165" x2="730" y2="255"/></g>
+</g></svg>
+<p>كل مشروع يمر بالمراجعة الثلاثية تحت الدستور، والمرور الساعي يرصد الخمول ويعيد التشغيل ويحدّث هذا الدليل مع كل تسليم.</p></div>
+<div id="nores">لا نتائج مطابقة — جرّب كلمة أخرى أو غيّر الفلتر.</div>
+<footer>صفحة متابعة داخلية تُحدَّث مع كل تسليم عبر المرور الساعي، وتاريخ آخر تحديث أعلاه. الأرقام والحالات من سجلات الإنتاج والمراجعة، والأرقام محدّثة ظهر 24 ديسمبر 2026. الفيديوهات المؤقتة ليست منتجًا نهائيًا، ولا يُنشر أيٌّ منها قبل حكم النطق وحزم النشر.</footer>
+</div>
+<script>
+const q=document.getElementById('q'),cards=[...document.querySelectorAll('.card[data-k]')];
+let f='all';
+const norm=t=>t.toLowerCase().replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+function apply(){const s=norm(q.value.trim());let vis=0;cards.forEach(c=>{const okF=f==='all'||c.dataset.k===f;const okS=!s||norm(c.dataset.t+' '+c.textContent).includes(s);const show=okF&&okS;c.classList.toggle('hide',!show);if(show)vis++});
+document.querySelectorAll('h2').forEach(h=>{const g=h.nextElementSibling;if(g&&g.classList.contains('grid'))h.style.display=[...g.children].some(c=>!c.classList.contains('hide'))?'':'none'});
+document.getElementById('nores').style.display=vis?'none':'block'}
+q.addEventListener('input',apply);
+document.querySelectorAll('button.f').forEach(b=>b.onclick=()=>{document.querySelectorAll('button.f').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');f=b.dataset.f;apply()});
+</script>
+</body>
+</html>
